@@ -39,7 +39,7 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
         for(GameWorld.Object b:world.bullets)drawBitmap(c,bullet,b);
         drawBitmap(c,hero,world.hero);
         paint.setColor(Color.WHITE);paint.setTextSize(28);c.drawText("SCORE " + world.score,16,40,paint);c.drawText("HP " + world.hero.hp,350,40,paint);
-        if(world.over){paint.setTextSize(48);c.drawText("GAME OVER",85,380,paint);paint.setTextSize(22);c.drawText("Tap to restart",170,425,paint);}c.restore();}
+        if(world.over){paint.setTextSize(48);c.drawText("GAME OVER",85,380,paint);paint.setTextSize(22);c.drawText("Restart the app",165,425,paint);}c.restore();}
     private void drawBitmap(Canvas c,Bitmap image,GameWorld.Object o){paint.setColor(Color.WHITE);c.drawBitmap(image,null,new RectF(o.x-o.w/2,o.y-o.h/2,o.x+o.w/2,o.y+o.h/2),paint);}
     @Override public boolean onTouchEvent(MotionEvent event){int a=event.getActionMasked();if(a==MotionEvent.ACTION_DOWN||a==MotionEvent.ACTION_MOVE){float scale=Math.min(getWidth()/480f,getHeight()/800f);float x=(event.getX()-(getWidth()-480*scale)/2f)/scale;float y=(event.getY()-(getHeight()-800*scale)/2f)/scale;if(!world.over)world.moveHero(x,y);return true;}return a==MotionEvent.ACTION_UP||super.onTouchEvent(event);}
 }
