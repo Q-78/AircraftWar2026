@@ -1,9 +1,18 @@
-# AircraftWar2026 · 实验二
+# AircraftWar2026 · 软件构造实践实验二
 
-Java Android 项目，最低 API 30。`MainActivity` 载入 `BaseGame`；`BaseGame` 用 SurfaceView 子线程更新和绘制，`GameWorld` 保存平台无关的移动、碰撞、生成与计分规则。默认单机模式。
+这是从 [Q-78/AircraftWar](https://github.com/Q-78/AircraftWar) 的 Windows/Swing 版迁移出的 Android Java 工程。当前固定为原工程的**简单模式**；难度选择页面、音效、排行榜、联网功能不在实验二范围内。
 
-原工程：[Q-78/AircraftWar](https://github.com/Q-78/AircraftWar)。原版 `AbstractFlyingObject.crash()` 的飞机纵向碰撞区域规则已迁移到 `GameWorld.Object.hits()`；图片加载和窗口边界已改为 Android 资源与逻辑画布尺寸。
+## 已迁移
 
-当前 drawable 图片是临时绘制的占位图，用于验证迁移流程。网络限制使原仓库二进制素材未能下载，后续应以仓库 `src/images` 同名图片替换。
+- 原工程 `src/images` 下的图片已复制到 `app/src/main/res/drawable`，文件名按 Android 规则改为小写；绘制前由 `BitmapFactory.decodeResource` 加载一次。
+- `MainActivity` 替代 Swing 入口，`BaseGame` 用 `SurfaceView` 子线程绘制，触屏代替鼠标。
+- `GameWorld` 迁移原工程 `Game.action()` 的生成→射击→移动→碰撞→清理流程；保留 `AbstractFlyingObject.crash()` 的中心坐标与飞机纵向碰撞区规则。
+- 简单模式沿用 512×768 逻辑尺寸、40 ms 更新周期、最多 4 架敌机、每 28 帧生成一次、每 18 帧英雄射击一次、敌机 70%/20%/10% 类型概率，并依据原工厂设置敌机速度与血量。英雄血量、子弹伤害、基础分数和连击加成也取自原工程。
 
-运行：用 Android Studio 打开本目录，使用 JDK 17、Android SDK 36，运行 `app`。手指拖动英雄机；自动射击。游戏结束后重新启动应用。
+本实验阶段没有接入原工程道具、技能、Boss 和持久化模块；图片虽已全部导入，游戏目前只绘制本阶段所需的背景、三种敌机、英雄机与子弹。
+
+## 运行
+
+在 Android Studio 打开本目录，使用 JDK 17 和已安装的 Android SDK；运行 `app`。最低 Android API 30。手指拖动英雄机，射击自动进行。
+
+`apk/AircraftWar2026-debug.apk` 是使用本机 Android SDK 工具生成的调试包。工程当前没有 Gradle Wrapper，Android Studio 首次打开时需要获取 Gradle 和 Android Gradle Plugin 才能使用标准构建流程。本机网络未能完成该依赖下载，已用 SDK 工具验证资源与 Java 编译、APK 签名；模拟器运行验收尚未完成。
