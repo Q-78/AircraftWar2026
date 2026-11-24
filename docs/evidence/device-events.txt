@@ -1,0 +1,173 @@
+11-24 20:04:02.740  9712  9712 I AWGame  : created difficulty=EASY music=true max=4 spawn=28
+11-24 20:04:02.740  9712  9725 I AWTest  : PASS EASY XML button navigation
+11-24 20:04:02.744  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:02.835  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:02.873  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:02.873  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:02.873  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:02.895  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:04.459  9712  9725 I AWTest  : PASS EASY Intent read
+11-24 20:04:04.459  9712  9725 I AWTest  : PASS music extra on
+11-24 20:04:04.480  9712  9725 I AWTest  : PASS EASY world advances
+11-24 20:04:04.480  9712  9712 I AWGame  : event=SUPPLY
+11-24 20:04:04.480  9712  9712 I AWAudio : sound=SUPPLY stream=1
+11-24 20:04:04.687  9712  9725 I AWTest  : PASS supply collision +30
+11-24 20:04:04.693  9712  9712 I AWGame  : event=BOMB
+11-24 20:04:04.693  9712  9712 I AWAudio : sound=BOMB stream=2
+11-24 20:04:04.907  9712  9712 I AWAudio : bgm pause=0 position=1959
+11-24 20:04:04.907  9712  9712 I AWAudio : paused
+11-24 20:04:05.896  9712  9725 I AWTest  : PASS HOME pauses game loop
+11-24 20:04:05.932  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:05.934  9712  9712 I AWAudio : bgm start=0 position=1960
+11-24 20:04:06.605  9712  9725 I AWTest  : PASS task foreground resumes same game
+11-24 20:04:06.610  9712  9712 I AWGame  : event=HIT
+11-24 20:04:06.611  9712  9712 I AWAudio : sound=HIT stream=3
+11-24 20:04:06.611  9712  9712 I AWGame  : event=GAME_OVER
+11-24 20:04:06.611  9712  9712 I AWAudio : bgm pause=0 position=2666
+11-24 20:04:06.611  9712  9712 I AWAudio : sound=GAME_OVER stream=4
+11-24 20:04:06.813  9712  9725 I AWTest  : PASS enemy bullet ends game
+11-24 20:04:07.718  9712  9712 I AWAudio : paused
+11-24 20:04:08.928  9712  9712 I AWAudio : paused
+11-24 20:04:08.955  9712  9712 I AWAudio : released
+11-24 20:04:09.091  9712  9712 I AWGame  : created difficulty=NORMAL music=true max=5 spawn=22
+11-24 20:04:09.091  9712  9725 I AWTest  : PASS NORMAL XML button navigation
+11-24 20:04:09.092  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:09.149  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:09.225  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:09.225  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:09.397  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:09.397  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:10.621  9712  9725 I AWTest  : PASS NORMAL Intent read
+11-24 20:04:10.621  9712  9725 I AWTest  : PASS music extra on
+11-24 20:04:10.629  9712  9725 I AWTest  : PASS NORMAL world advances
+11-24 20:04:10.629  9712  9712 I AWGame  : event=BOSS_ENTER
+11-24 20:04:10.630  9712  9712 I AWAudio : bgm pause=0 position=1381
+11-24 20:04:10.631  9712  9712 I AWAudio : bgm start=1 position=0
+11-24 20:04:10.837  9712  9725 I AWTest  : PASS NORMAL real boss rule
+11-24 20:04:11.577  9712  9712 I AWGame  : event=HIT
+11-24 20:04:11.577  9712  9712 I AWAudio : sound=HIT stream=1
+11-24 20:04:11.577  9712  9712 I AWGame  : event=BOSS_EXIT
+11-24 20:04:11.578  9712  9712 I AWAudio : bgm pause=1 position=856
+11-24 20:04:11.578  9712  9712 I AWAudio : bgm start=0 position=1473
+11-24 20:04:11.778  9712  9725 I AWTest  : PASS NORMAL boss killed by hero bullet
+11-24 20:04:11.799  9712  9712 I AWGame  : event=SUPPLY
+11-24 20:04:11.800  9712  9712 I AWAudio : sound=SUPPLY stream=2
+11-24 20:04:12.004  9712  9725 I AWTest  : PASS supply collision +30
+11-24 20:04:12.027  9712  9712 I AWGame  : event=BOMB
+11-24 20:04:12.027  9712  9712 I AWAudio : sound=BOMB stream=3
+11-24 20:04:12.255  9712  9712 I AWAudio : bgm pause=0 position=2077
+11-24 20:04:12.255  9712  9712 I AWAudio : paused
+11-24 20:04:13.230  9712  9725 I AWTest  : PASS HOME pauses game loop
+11-24 20:04:13.286  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:13.288  9712  9712 I AWAudio : bgm start=0 position=2176
+11-24 20:04:13.943  9712  9725 I AWTest  : PASS task foreground resumes same game
+11-24 20:04:13.978  9712  9712 I AWGame  : event=HIT
+11-24 20:04:13.978  9712  9712 I AWAudio : sound=HIT stream=4
+11-24 20:04:13.978  9712  9712 I AWGame  : event=GAME_OVER
+11-24 20:04:13.979  9712  9712 I AWAudio : bgm pause=0 position=2803
+11-24 20:04:13.979  9712  9712 I AWAudio : sound=GAME_OVER stream=5
+11-24 20:04:14.186  9712  9725 I AWTest  : PASS enemy bullet ends game
+11-24 20:04:14.911  9712  9712 I AWAudio : paused
+11-24 20:04:16.089  9712  9712 I AWAudio : paused
+11-24 20:04:16.116  9712  9712 I AWAudio : released
+11-24 20:04:16.195  9712  9712 I AWGame  : created difficulty=HARD music=true max=7 spawn=18
+11-24 20:04:16.195  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:16.198  9712  9725 I AWTest  : PASS HARD XML button navigation
+11-24 20:04:16.275  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:16.330  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:16.622  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:16.622  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:16.641  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:17.936  9712  9725 I AWTest  : PASS HARD Intent read
+11-24 20:04:17.936  9712  9725 I AWTest  : PASS music extra on
+11-24 20:04:17.967  9712  9725 I AWTest  : PASS HARD world advances
+11-24 20:04:17.967  9712  9712 I AWGame  : event=BOSS_ENTER
+11-24 20:04:17.968  9712  9712 I AWAudio : bgm pause=0 position=1398
+11-24 20:04:17.969  9712  9712 I AWAudio : bgm start=1 position=0
+11-24 20:04:18.170  9712  9725 I AWTest  : PASS HARD real boss rule
+11-24 20:04:19.029  9712  9712 I AWGame  : event=HIT
+11-24 20:04:19.029  9712  9712 I AWAudio : sound=HIT stream=1
+11-24 20:04:19.029  9712  9712 I AWGame  : event=BOSS_EXIT
+11-24 20:04:19.030  9712  9712 I AWAudio : bgm pause=1 position=942
+11-24 20:04:19.030  9712  9712 I AWAudio : bgm start=0 position=1420
+11-24 20:04:19.228  9712  9725 I AWTest  : PASS HARD boss killed by hero bullet
+11-24 20:04:19.233  9712  9712 I AWGame  : event=SUPPLY
+11-24 20:04:19.234  9712  9712 I AWAudio : sound=SUPPLY stream=2
+11-24 20:04:19.434  9712  9725 I AWTest  : PASS supply collision +30
+11-24 20:04:19.451  9712  9712 I AWGame  : event=BOMB
+11-24 20:04:19.451  9712  9712 I AWAudio : sound=BOMB stream=3
+11-24 20:04:19.701  9712  9712 I AWAudio : bgm pause=0 position=2089
+11-24 20:04:19.701  9712  9712 I AWAudio : paused
+11-24 20:04:20.658  9712  9725 I AWTest  : PASS HOME pauses game loop
+11-24 20:04:20.689  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:20.691  9712  9712 I AWAudio : bgm start=0 position=2199
+11-24 20:04:21.365  9712  9725 I AWTest  : PASS task foreground resumes same game
+11-24 20:04:21.393  9712  9712 I AWGame  : event=HIT
+11-24 20:04:21.394  9712  9712 I AWAudio : sound=HIT stream=4
+11-24 20:04:21.394  9712  9712 I AWGame  : event=GAME_OVER
+11-24 20:04:21.395  9712  9712 I AWAudio : bgm pause=0 position=2830
+11-24 20:04:21.395  9712  9712 I AWAudio : sound=GAME_OVER stream=5
+11-24 20:04:21.593  9712  9725 I AWTest  : PASS enemy bullet ends game
+11-24 20:04:22.528  9712  9712 I AWAudio : paused
+11-24 20:04:23.648  9712  9712 I AWAudio : paused
+11-24 20:04:23.688  9712  9712 I AWAudio : released
+11-24 20:04:23.842  9712  9712 I AWGame  : created difficulty=EASY music=false max=4 spawn=28
+11-24 20:04:23.843  9712  9725 I AWTest  : PASS switch off extra
+11-24 20:04:23.843  9712  9712 I AWAudio : resume enabled=false focus=false
+11-24 20:04:23.989  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:24.257  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:24.419  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:24.419  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:24.661  9712  9712 I AWGame  : event=GAME_OVER
+11-24 20:04:25.178  9712  9712 I AWAudio : paused
+11-24 20:04:25.469  9712  9725 I AWTest  : PASS switch retained on return
+11-24 20:04:25.754  9712  9712 I AWAudio : paused
+11-24 20:04:25.756  9712  9712 I AWAudio : released
+11-24 20:04:26.901  9712  9712 I AWGame  : created difficulty=EASY music=true max=4 spawn=28
+11-24 20:04:26.901  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:26.951  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:26.977  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:27.013  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:27.013  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:27.117  9712  9725 I AWTest  : PASS at most one game loop after rapid resume
+11-24 20:04:27.212  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:27.506  9712  9712 I AWAudio : bgm pause=0 position=464
+11-24 20:04:27.506  9712  9712 I AWAudio : paused
+11-24 20:04:28.140  9712  9712 I AWAudio : paused
+11-24 20:04:28.149  9712  9712 I AWAudio : released
+11-24 20:04:28.690  9712  9712 I AWGame  : created difficulty=EASY music=true max=4 spawn=28
+11-24 20:04:28.691  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:28.696  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:28.809  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:28.809  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:28.827  9712  9725 I AWTest  : PASS at most one game loop after rapid resume
+11-24 20:04:29.078  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:29.078  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:29.154  9712  9712 I AWAudio : bgm pause=0 position=368
+11-24 20:04:29.157  9712  9712 I AWAudio : paused
+11-24 20:04:29.656  9712  9712 I AWAudio : paused
+11-24 20:04:29.661  9712  9712 I AWAudio : released
+11-24 20:04:30.280  9712  9712 I AWGame  : created difficulty=EASY music=true max=4 spawn=28
+11-24 20:04:30.281  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:30.286  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:30.346  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:30.375  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:30.408  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:30.416  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:30.427  9712  9725 I AWTest  : PASS at most one game loop after rapid resume
+11-24 20:04:30.656  9712  9712 I AWAudio : bgm pause=0 position=282
+11-24 20:04:30.656  9712  9712 I AWAudio : paused
+11-24 20:04:31.218  9712  9712 I AWAudio : paused
+11-24 20:04:31.224  9712  9712 I AWAudio : released
+11-24 20:04:31.736  9712  9712 I AWGame  : created difficulty=EASY music=true max=4 spawn=28
+11-24 20:04:31.737  9712  9712 I AWAudio : resume enabled=true focus=true
+11-24 20:04:31.740  9712  9712 I AWAudio : bgm start=0 position=0
+11-24 20:04:31.832  9712  9712 I AWAudio : sound loaded=2
+11-24 20:04:31.863  9712  9712 I AWAudio : sound loaded=1
+11-24 20:04:31.882  9712  9725 I AWTest  : PASS at most one game loop after rapid resume
+11-24 20:04:31.902  9712  9712 I AWAudio : sound loaded=3
+11-24 20:04:31.903  9712  9712 I AWAudio : sound loaded=4
+11-24 20:04:32.044  9712  9712 I AWAudio : bgm pause=0 position=191
+11-24 20:04:32.066  9712  9712 I AWAudio : paused
+11-24 20:04:32.571  9712  9712 I AWAudio : paused
+11-24 20:04:32.576  9712  9712 I AWAudio : released

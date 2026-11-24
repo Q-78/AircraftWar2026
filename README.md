@@ -1,18 +1,31 @@
-# AircraftWar2026 · 软件构造实践实验二
+# AircraftWar2026 · 软件构造实践实验三
 
-这是从 [Q-78/AircraftWar](https://github.com/Q-78/AircraftWar) 的 Windows/Swing 版迁移出的 Android Java 工程。当前固定为原工程的**简单模式**；难度选择页面、音效、排行榜、联网功能不在实验二范围内。
+从 [Q-78/AircraftWar](https://github.com/Q-78/AircraftWar) Windows/Swing 工程迁移的 Android Java 飞机大战。保留实验二本地历史，在其 SurfaceView、触屏操作、原图和基础碰撞规则上完成实验三四项任务。
 
-## 已迁移
+## 已完成
 
-- 原工程 `src/images` 下的图片已复制到 `app/src/main/res/drawable`，文件名按 Android 规则改为小写；绘制前由 `BitmapFactory.decodeResource` 加载一次。
-- `MainActivity` 替代 Swing 入口，`BaseGame` 用 `SurfaceView` 子线程绘制，触屏代替鼠标。
-- `GameWorld` 迁移原工程 `Game.action()` 的生成→射击→移动→碰撞→清理流程；保留 `AbstractFlyingObject.crash()` 的中心坐标与飞机纵向碰撞区规则。
-- 简单模式沿用 512×768 逻辑尺寸、40 ms 更新周期、最多 4 架敌机、每 28 帧生成一次、每 18 帧英雄射击一次、敌机 70%/20%/10% 类型概率，并依据原工厂设置敌机速度与血量。英雄血量、子弹伤害、基础分数和连击加成也取自原工程。
+- XML 难度选择页：简单、普通、困难；按钮通过显式 Intent 传递难度和音乐设置到 GameActivity。
+- 三档真实规则与原背景：敌机上限、生成／射击周期、敌机概率、时间递进、Boss 阈值及血量均按原工程实现。简单无 Boss，普通每 120 分、困难每 100 分触发。
+- 音乐与音效开关，返回菜单后保留设置；MediaPlayer 播放普通／Boss BGM，Boss 消失恢复普通 BGM；SoundPool 播放双方子弹命中、补给、炸弹和一次性结束音效。
+- 补齐音效所需的高级精英、Boss、五类掉落道具；线程间事件传递、异步加载、音频焦点、前后台暂停与返回释放。
 
-本实验阶段没有接入原工程道具、技能、Boss 和持久化模块；图片虽已全部导入，游戏目前只绘制本阶段所需的背景、三种敌机、英雄机与子弹。
+本次不包含排行榜、联网、原桌面主动技能与存档续局；不需要后台 Service。细节与限制见 [实验三实现与验收](docs/实验三实现与验收.md)，平台对应关系见 [迁移对照](docs/迁移对照.md)。
 
-## 运行
+## 构建和运行
 
-在 Android Studio 打开本目录，使用 JDK 17 和已安装的 Android SDK；运行 `app`。最低 Android API 30。手指拖动英雄机，射击自动进行。
+工程没有 Gradle Wrapper，保留现有 SDK 手工构建路线。默认使用本机 Android SDK、Android Studio 自带 JDK，以 Java 17 为编译目标：
 
-`apk/AircraftWar2026-debug.apk` 是使用本机 Android SDK 工具生成的调试包。工程当前没有 Gradle Wrapper，Android Studio 首次打开时需要获取 Gradle 和 Android Gradle Plugin 才能使用标准构建流程。本机网络未能完成该依赖下载，已用 SDK 工具验证资源与 Java 编译、APK 签名；已在 API 37 模拟器中安装并启动；触屏操控仍需人工验收。
+```sh
+./scripts/build-debug.sh
+./scripts/test-model.sh
+~/Library/Android/sdk/platform-tools/adb install -r apk/AircraftWar2026-debug.apk
+./scripts/test-device.sh
+```
+
+默认 SDK build-tools 36.0.0、platforms/android-37.0，最低 API 30、目标 API 36。可通过 `ANDROID_SDK_ROOT` 和 `AW_JAVA_HOME` 调整路径。调试密钥生成于被忽略的 `build/debug.keystore`，请保留以便后续覆盖安装，不提交密钥。没有声称 Gradle 构建已通过。
+
+新包为 [`apk/AircraftWar2026-debug.apk`](apk/AircraftWar2026-debug.apk)，版本 3.0（code 3）。菜单选择难度，拖动飞机，自动射击；系统返回键或“返回菜单”结束当前局。HOME 暂停，切回原任务继续。
+
+本机 API 37 模拟器通过 38 项模型断言、34 项设备断言及音频日志检查；已实际安装、启动、拖动和返回。Boss／道具使用独立测试包设置确定场景触发真实规则，测试代码不打入游戏包。截图、构建记录和校验值见 [验收文档](docs/实验三实现与验收.md)。扬声器实际听感、其他系统版本及长时间自然游玩仍需人工补验。
+
+GitHub 仅通过插件只读核对。本地实验二与远端导入历史不同，基线 31 个文件一致、旧 APK 不同；本次保留本地历史，未推送或 force push。安全同步方案见验收文档。

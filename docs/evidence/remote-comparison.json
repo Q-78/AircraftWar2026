@@ -1,0 +1,12 @@
+{
+  "remote": "8dc807b9b3098ed30c283c84a4f2eb8fb732a98b",
+  "local": "a934d20",
+  "different": [
+    {
+      "path": "apk/AircraftWar2026-debug.apk",
+      "local": "3e5e7a0a96e4c97e6adee966febb21c313a8bc57",
+      "remote": "97a184e0a52f9f62d61299a75841e2a7d4ad7aa8"
+    }
+  ],
+  "total": 32
+}

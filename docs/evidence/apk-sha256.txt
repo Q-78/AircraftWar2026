@@ -1,0 +1,4 @@
+dd7ba98e440b36d1dc5d3f0196e5d6e2d7f3a8492c88550f1e18228415400959  apk/AircraftWar2026-debug.apk
+dd7ba98e440b36d1dc5d3f0196e5d6e2d7f3a8492c88550f1e18228415400959  emulator-5554 installed base.apk
+10615039 bytes
+versionCode=3 versionName=3.0 minSdk=30 targetSdk=36
