@@ -15,4 +15,4 @@
 
 在 Android Studio 打开本目录，使用 JDK 17 和已安装的 Android SDK；运行 `app`。最低 Android API 30。手指拖动英雄机，射击自动进行。
 
-`apk/AircraftWar2026-debug.apk` 是使用本机 Android SDK 工具生成的调试包。工程当前没有 Gradle Wrapper，Android Studio 首次打开时需要获取 Gradle 和 Android Gradle Plugin 才能使用标准构建流程。本机网络未能完成该依赖下载，已用 SDK 工具验证资源与 Java 编译、APK 签名；模拟器运行验收尚未完成。
+`apk/AircraftWar2026-debug.apk` 是使用本机 Android SDK 工具生成的调试包。工程当前没有 Gradle Wrapper，Android Studio 首次打开时需要获取 Gradle 和 Android Gradle Plugin 才能使用标准构建流程。本机网络未能完成该依赖下载，已用 SDK 工具验证资源与 Java 编译、APK 签名；已在 API 37 模拟器中安装并启动；触屏操控仍需人工验收。
