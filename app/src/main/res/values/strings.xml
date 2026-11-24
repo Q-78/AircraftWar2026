@@ -1,0 +1,10 @@
+<resources>
+    <string name="title">飞机大战</string>
+    <string name="subtitle">选择难度，开始飞行</string>
+    <string name="easy">简单 · 固定难度，无 Boss</string>
+    <string name="normal">普通 · 难度递进，120 分 Boss</string>
+    <string name="hard">困难 · 密集敌机，100 分 Boss</string>
+    <string name="music">音乐与音效</string>
+    <string name="help">拖动飞机躲避敌机，自动射击。\n拾取道具获得补给；返回菜单可调整声音。</string>
+    <string name="back_menu">返回菜单</string>
+</resources>

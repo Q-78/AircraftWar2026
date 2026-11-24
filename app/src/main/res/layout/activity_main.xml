@@ -1,0 +1,18 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="#10263E" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center" android:padding="28dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/title" android:textSize="32sp" android:textColor="#FFFFFF" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/subtitle" android:textSize="16sp" android:textColor="#BFD7EB" android:layout_marginTop="12dp" android:layout_marginBottom="28dp" />
+        <Button android:id="@+id/easy" android:layout_width="match_parent" android:layout_height="64dp" android:text="@string/easy" />
+        <Button android:id="@+id/normal" android:layout_width="match_parent" android:layout_height="64dp" android:text="@string/normal" android:layout_marginTop="8dp" />
+        <Button android:id="@+id/hard" android:layout_width="match_parent" android:layout_height="64dp" android:text="@string/hard" android:layout_marginTop="8dp" />
+        <Switch android:id="@+id/music_switch" android:layout_width="match_parent" android:layout_height="64dp"
+            android:text="@string/music" android:textSize="18sp" android:textColor="#FFFFFF" android:layout_marginTop="24dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/help" android:textSize="14sp" android:textColor="#BFD7EB" android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>

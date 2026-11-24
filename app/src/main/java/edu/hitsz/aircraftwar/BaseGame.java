@@ -14,22 +14,30 @@ import android.view.SurfaceView;
 public final class BaseGame extends SurfaceView implements SurfaceHolder.Callback, Runnable {
     private final SurfaceHolder holder;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final GameWorld world = new GameWorld();
-    private final Bitmap bg, hero, mob, elite, elitePlus, heroBullet, enemyBullet;
-    private volatile boolean surfaceReady, activityReady = true, running;
-    private volatile float desiredX = Float.NaN, desiredY = Float.NaN;
-    private Thread thread;
+    final GameWorld world;
+    private final Bitmap bg, hero, mob, elite, elitePlus, elitePro, boss, heroBullet, enemyBullet;
+    private final Bitmap[] props = new Bitmap[5];
+    private volatile boolean surfaceReady, activityReady = false, running;
+    private volatile float[] desiredPosition;
+    private volatile Thread thread;
 
-    public BaseGame(Context context) {
+    public BaseGame(Context context, Difficulty difficulty, GameWorld.Events events) {
         super(context);
+        world = new GameWorld(difficulty, events);
         holder = getHolder(); holder.addCallback(this);
-        bg = BitmapFactory.decodeResource(getResources(), R.drawable.bg);
+        bg = BitmapFactory.decodeResource(getResources(), difficulty == Difficulty.EASY ? R.drawable.bg :
+                difficulty == Difficulty.NORMAL ? R.drawable.bg2 : R.drawable.bg3);
         hero = BitmapFactory.decodeResource(getResources(), R.drawable.hero);
         mob = BitmapFactory.decodeResource(getResources(), R.drawable.mob);
         elite = BitmapFactory.decodeResource(getResources(), R.drawable.elite);
         elitePlus = BitmapFactory.decodeResource(getResources(), R.drawable.eliteplus);
         heroBullet = BitmapFactory.decodeResource(getResources(), R.drawable.bullet_hero);
         enemyBullet = BitmapFactory.decodeResource(getResources(), R.drawable.bullet_enemy);
+        elitePro = BitmapFactory.decodeResource(getResources(), R.drawable.elitepro);
+        boss = BitmapFactory.decodeResource(getResources(), R.drawable.boss);
+        int[] resources = {R.drawable.prop_blood, R.drawable.prop_bomb, R.drawable.prop_bullet,
+                R.drawable.prop_bulletplus, R.drawable.prop_freeze};
+        for (int i = 0; i < resources.length; i++) props[i] = BitmapFactory.decodeResource(getResources(), resources[i]);
         setFocusable(true);
     }
 
@@ -39,12 +47,12 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
     public void pause() { activityReady = false; stop(); }
     public void resume() { activityReady = true; start(); }
     private synchronized void start() {
-        if (!surfaceReady || !activityReady || running) return;
+        if (!surfaceReady || !activityReady || (thread != null && thread.isAlive())) return;
         running = true; thread = new Thread(this, "GameLoop"); thread.start();
     }
     private void stop() {
         Thread old;
-        synchronized (this) { running = false; old = thread; thread = null; }
+        synchronized (this) { running = false; old = thread; }
         if (old != null && old != Thread.currentThread()) {
             old.interrupt();
             try { old.join(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
@@ -53,10 +61,11 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
 
     @Override public void run() {
         long previous = System.nanoTime();
-        while (running) {
+        while (running && thread == Thread.currentThread()) {
             long now = System.nanoTime();
             float dt = (now - previous) / 1_000_000_000f; previous = now;
-            if (!Float.isNaN(desiredX)) world.moveHero(desiredX, desiredY);
+            float[] desired = desiredPosition;
+            if (desired != null) world.moveHero(desired[0], desired[1]);
             world.update(dt);
             Canvas canvas = null;
             try { canvas = holder.lockCanvas(); if (canvas != null) drawWorld(canvas); }
@@ -73,20 +82,28 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
         float left = (c.getWidth() - GameWorld.WIDTH * scale) / 2f;
         float top = (c.getHeight() - GameWorld.HEIGHT * scale) / 2f;
         c.drawColor(Color.BLACK); c.save(); c.translate(left, top); c.scale(scale, scale);
+        c.clipRect(0, 0, GameWorld.WIDTH, GameWorld.HEIGHT);
         paint.setColor(Color.WHITE);
         float shift = world.background;
         c.drawBitmap(bg, null, new RectF(0, shift - GameWorld.HEIGHT, GameWorld.WIDTH, shift), paint);
         c.drawBitmap(bg, null, new RectF(0, shift, GameWorld.WIDTH, shift + GameWorld.HEIGHT), paint);
         for (GameWorld.Object e : world.enemies) drawBitmap(c, bitmapFor(e.kind), e);
+        for (GameWorld.Object p : world.props) drawBitmap(c, props[p.kind - GameWorld.BLOOD], p);
         for (GameWorld.Object b : world.heroBullets) drawBitmap(c, heroBullet, b);
         for (GameWorld.Object b : world.enemyBullets) drawBitmap(c, enemyBullet, b);
         drawBitmap(c, hero, world.hero);
         paint.setTextSize(24); c.drawText("SCORE " + world.score, 12, 32, paint);
         c.drawText("HP " + world.hero.hp, 385, 32, paint);
+        paint.setTextSize(18); c.drawText(world.difficulty.label + "  Lv." + world.level, 12, 58, paint);
+        for (GameWorld.Object e : world.enemies) if (e.kind == GameWorld.BOSS)
+            c.drawText("BOSS HP " + e.hp, 180, 58, paint);
+        if (world.bossWarning > 0) { paint.setTextSize(30); c.drawText("BOSS 即将登场", 140, 320, paint); }
         if (world.over) { paint.setTextSize(42); c.drawText("GAME OVER", 125, 370, paint); }
         c.restore();
     }
     private Bitmap bitmapFor(int kind) {
+        if (kind == GameWorld.BOSS) return boss;
+        if (kind == GameWorld.ELITE_PRO) return elitePro;
         if (kind == GameWorld.ELITE) return elite;
         if (kind == GameWorld.ELITE_PLUS) return elitePlus;
         return mob;
@@ -102,8 +119,9 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
             float scale = Math.min(getWidth() / (float) GameWorld.WIDTH,
                     getHeight() / (float) GameWorld.HEIGHT);
             if (scale <= 0) return true;
-            desiredX = (event.getX() - (getWidth() - GameWorld.WIDTH * scale) / 2f) / scale;
-            desiredY = (event.getY() - (getHeight() - GameWorld.HEIGHT * scale) / 2f) / scale;
+            float x = (event.getX() - (getWidth() - GameWorld.WIDTH * scale) / 2f) / scale;
+            float y = (event.getY() - (getHeight() - GameWorld.HEIGHT * scale) / 2f) / scale;
+            desiredPosition = new float[]{x, y};
             return true;
         }
         return action == MotionEvent.ACTION_UP || super.onTouchEvent(event);
