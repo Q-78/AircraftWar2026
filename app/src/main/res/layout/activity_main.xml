@@ -10,6 +10,7 @@
         <Button android:id="@+id/easy" android:layout_width="match_parent" android:layout_height="64dp" android:text="@string/easy" />
         <Button android:id="@+id/normal" android:layout_width="match_parent" android:layout_height="64dp" android:text="@string/normal" android:layout_marginTop="8dp" />
         <Button android:id="@+id/hard" android:layout_width="match_parent" android:layout_height="64dp" android:text="@string/hard" android:layout_marginTop="8dp" />
+<Button android:id="@+id/open_rank" android:layout_width="match_parent" android:layout_height="56dp" android:text="排行榜" android:layout_marginTop="12dp" />
         <Switch android:id="@+id/music_switch" android:layout_width="match_parent" android:layout_height="64dp"
             android:text="@string/music" android:textSize="18sp" android:textColor="#FFFFFF" android:layout_marginTop="24dp" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"

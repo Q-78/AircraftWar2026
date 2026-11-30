@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:orientation="vertical">
+<EditText android:id="@+id/entry_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="姓名（1–20 字）" android:inputType="textPersonName" android:maxLength="20" android:maxLines="1" />
+<EditText android:id="@+id/entry_score" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="分数（非负整数）" android:inputType="number" android:maxLength="10" android:maxLines="1" />
+</LinearLayout>

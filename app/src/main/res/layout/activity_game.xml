@@ -1,6 +1,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/game_container" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="#000000" android:fitsSystemWindows="true">
+<Button android:id="@+id/save_score" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="52dp" android:text="保存成绩 / 排行榜" android:visibility="gone" />
     <Button android:id="@+id/back_menu" android:layout_width="wrap_content" android:layout_height="48dp"
         android:layout_gravity="bottom|center_horizontal" android:text="@string/back_menu" />
 </FrameLayout>

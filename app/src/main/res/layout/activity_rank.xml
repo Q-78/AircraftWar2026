@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:fitsSystemWindows="true" android:background="#F4F6FA">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="排行榜" android:textSize="28sp" android:textStyle="bold" android:textColor="#163C62" />
+<Spinner android:id="@+id/rank_difficulty" android:layout_width="match_parent" android:layout_height="48dp" />
+<TextView android:id="@+id/rank_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="8dp" android:text="正在读取…" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="排名      姓名 / 时间                 分数" android:padding="12dp" android:background="#DCE6F2" />
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ListView android:id="@+id/rank_list" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="#DCE6F2" android:dividerHeight="1dp" />
+<TextView android:id="@+id/rank_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="暂无成绩\n完成一局游戏或添加记录" android:textSize="18sp" />
+</FrameLayout>
+<Button android:id="@+id/rank_add" android:layout_width="match_parent" android:layout_height="48dp" android:text="＋ 添加记录" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<Button android:id="@+id/rank_retry" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="刷新" />
+<Button android:id="@+id/rank_back" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="返回" />
+</LinearLayout>
+</LinearLayout>
