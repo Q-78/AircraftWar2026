@@ -1,0 +1,3 @@
+Earlier development run, before the user paused device testing.
+Not rerun after the script changes; not acceptance evidence for the final APK.
+FAIL java.lang.AssertionError: confirm delete button clicked

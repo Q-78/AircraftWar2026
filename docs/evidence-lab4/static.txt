@@ -1,0 +1,17 @@
+PASS manifest version 4.0 / code 4
+PASS RankActivity declared and internal
+PASS all 6 resource XML files parse
+PASS leaderboard button between hard and music
+PASS APK ZIP integrity
+PASS all leaderboard and game layouts packaged
+PASS leaderboard Activity and SQLite implementation in DEX
+PASS test classes excluded from game APK
+PASS original audio packaged unchanged: bgm.wav
+PASS original audio packaged unchanged: get_supply.wav
+PASS original audio packaged unchanged: game_over.wav
+PASS original audio packaged unchanged: bullet_hit.wav
+PASS original audio packaged unchanged: bomb_explosion.wav
+PASS original audio packaged unchanged: bgm_boss.wav
+APK bytes: 10631639
+SHA-256: aa972792d9864207005c36d554cd2521c9b526dfbe726d0658ac986b4521f024
+Static checks only. No device installed, launched, or tested.
