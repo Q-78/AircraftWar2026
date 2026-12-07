@@ -1,0 +1,20 @@
+Built build/server/aircraft-server.jar
+PASS first waits
+PASS different difficulty waits
+PASS same difficulty paired
+PASS score broadcast both clients
+PASS one death does not settle
+PASS both deaths identical final scores
+PASS disconnect cancels room
+PASS can reconnect after abort
+PASS negative score rejected
+PASS fragmented TCP frame and tie verdict
+PASS 9 production BattleClient transport assertions (JVM, no Android UI)
+PASS empty cloud leaderboard
+PASS retry upload idempotent
+PASS server sorts scores
+PASS UTF-8 and punctuation roundtrip
+PASS cloud difficulty filter
+PASS invalid upload rejected
+PASS server restart retains records
+PASS 17 network assertions; no emulator used

@@ -1,0 +1,7 @@
+PASS original packaged audio and images unchanged from experiment 4
+PASS new activities and production transport packaged
+PASS test and server classes excluded from APK
+PASS APK archive integrity and layout resources
+PASS resource XML parsing
+SHA-256 50f17894aac65072b81a3af060b37ebe3754940bd3b60afda7b50ee25767f5d5
+No Android device operations or UI tests performed.

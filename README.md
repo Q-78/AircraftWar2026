@@ -1,6 +1,20 @@
-# AircraftWar2026 · 软件构造实践实验四
+# AircraftWar2026 · 软件构造实践实验五
 
 从 [Q-78/AircraftWar](https://github.com/Q-78/AircraftWar) Windows/Swing 工程迁移的 Android Java 飞机大战。保留实验二本地历史，沿用 SurfaceView、触屏操作、原图和实验三的难度／音频功能，新增实验四排行榜及 SQLite 存储。
+
+## 实验五当前状态（2026-12-07）
+
+新增 TCP 双人同难度配对、分数实时同步、双方死亡后的服务端结算，以及 HTTP 网络排行榜（选择本地成绩上传、查询）。附独立 Java 服务端，原单机和本地 SQLite 排行榜保留。
+
+当前 APK 为 **5.0 / code 5**。编译、签名、38 项游戏模型、13 项成绩模型、17 项本机网络集成检查、9 项生产 BattleClient 传输检查通过。**本轮没有安装或运行模拟器，双 Android 页面验收仍待完成。** 下文实验四验收只针对历史 4.0。
+
+```sh
+./scripts/build-debug.sh
+./scripts/test-network.sh
+./scripts/run-server.sh
+```
+
+保持服务端终端运行。模拟器进入首页“联机对战 / 网络排行榜”，服务器地址填 `10.0.2.2`，端口默认 8888 / 8080。两名玩家选择相同难度。局域网真机、协议与存储差异、完整测试证据见 [实验五实现与验收](docs/实验五实现与验收.md)；独立服务端见 [server](server/README.md)。需要部署服务器后才能使用网络功能，不是已有的公网服务。
 
 ## 功能与当前状态
 
@@ -28,7 +42,7 @@
 
 默认 SDK build-tools 36.0.0、platforms/android-37.0，最低 API 30、目标 API 36。可通过 `ANDROID_SDK_ROOT` 和 `AW_JAVA_HOME` 调整路径。调试密钥生成于被忽略的 `build/debug.keystore`，请保留以便后续覆盖安装，不提交密钥。没有声称 Gradle 构建已通过。
 
-当前包为 [`apk/AircraftWar2026-debug.apk`](apk/AircraftWar2026-debug.apk)，版本 **4.0（code 4）**，本轮重新生成并检查签名。首页“困难”下面、“音乐”上面是“排行榜”；游戏结束后显示“保存成绩 / 排行榜”。只有确认保存才产生记录。菜单选择难度后拖动飞机，自动射击；系统返回键或“返回菜单”结束当前局。HOME 暂停，切回原任务继续。
+历史实验四包为 4.0（code 4）；同路径 [`apk/AircraftWar2026-debug.apk`](apk/AircraftWar2026-debug.apk) 现在已更新为实验五 **5.0（code 5）**。首页“困难”下面、“音乐”上面是“排行榜”；游戏结束后显示“保存成绩 / 排行榜”。只有确认保存才产生记录。菜单选择难度后拖动飞机，自动射击；系统返回键或“返回菜单”结束当前局。HOME 暂停，切回原任务继续。
 
 上面的三个命令均不安装或启动模拟器。`test-rank.sh` 不带参数也只编译；只有显式 `--run` 才执行设备验收。需要更新游戏时，结束当前局后再执行：
 
