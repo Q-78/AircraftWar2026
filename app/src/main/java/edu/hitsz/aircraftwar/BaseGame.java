@@ -12,6 +12,8 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 
 public final class BaseGame extends SurfaceView implements SurfaceHolder.Callback, Runnable {
+    public interface SnapshotListener { void update(int score, boolean over); }
+    public volatile SnapshotListener snapshotListener;
     private final SurfaceHolder holder;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     final GameWorld world;
@@ -67,6 +69,8 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
             float[] desired = desiredPosition;
             if (desired != null) world.moveHero(desired[0], desired[1]);
             world.update(dt);
+            SnapshotListener listener = snapshotListener;
+            if(listener != null) listener.update(world.score, world.over);
             Canvas canvas = null;
             try { canvas = holder.lockCanvas(); if (canvas != null) drawWorld(canvas); }
             catch (IllegalArgumentException ignored) { }

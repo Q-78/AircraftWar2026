@@ -18,6 +18,7 @@ public final class MainActivity extends Activity {
         music.setOnCheckedChangeListener((button, checked) -> {
             musicEnabled = checked; getPreferences(MODE_PRIVATE).edit().putBoolean("music", checked).apply();
         });
+        findViewById(R.id.open_network).setOnClickListener(v -> startActivity(new Intent(this, NetworkActivity.class).putExtra("music_enabled",musicEnabled)));
         findViewById(R.id.open_rank).setOnClickListener(v -> startActivity(new Intent(this, RankActivity.class)));
         findViewById(R.id.easy).setOnClickListener(v -> start(Difficulty.EASY));
         findViewById(R.id.normal).setOnClickListener(v -> start(Difficulty.NORMAL));

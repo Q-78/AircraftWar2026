@@ -39,8 +39,9 @@ MANIFEST
 echo "PASS rank instrumentation compilation and APK signature (not device execution)"
 if [[ "$MODE" == "--build-only" ]]; then exit 0; fi
 # --run deliberately installs the test APK, interrupts the game and writes reserved fixtures.
-if ! "$ADB" shell dumpsys package edu.hitsz.aircraftwar | grep -q 'versionCode=4 '; then
-  echo "Install the current 4.0 game APK before device checks." >&2
+PACKAGE_INFO="$("$ADB" shell dumpsys package edu.hitsz.aircraftwar)"
+if [[ "$PACKAGE_INFO" != *"versionCode=4 "* && "$PACKAGE_INFO" != *"versionCode=5 "* ]]; then
+  echo "Install the current 4.0 or 5.0 game APK before device checks." >&2
   exit 1
 fi
 START_TIME="$("$ADB" shell date '+%m-%d %H:%M:%S.000' | tr -d '\r')"

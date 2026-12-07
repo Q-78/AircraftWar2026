@@ -1,0 +1,13 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:fitsSystemWindows="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="联机大厅" android:textSize="28sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="先启动电脑上的服务端。模拟器地址用 10.0.2.2；同一 Wi-Fi 的手机填写电脑局域网 IP。两人选择相同难度后配对。" />
+<EditText android:id="@+id/server_host" android:layout_width="match_parent" android:layout_height="56dp" android:hint="服务器地址" android:inputType="textUri" android:singleLine="true" />
+<EditText android:id="@+id/server_tcp" android:layout_width="match_parent" android:layout_height="56dp" android:hint="对战端口 8888" android:inputType="number" />
+<EditText android:id="@+id/server_http" android:layout_width="match_parent" android:layout_height="56dp" android:hint="排行榜端口 8080" android:inputType="number" />
+<Spinner android:id="@+id/network_mode" android:layout_width="match_parent" android:layout_height="56dp" />
+<Button android:id="@+id/network_join" android:layout_width="match_parent" android:layout_height="56dp" android:text="匹配双人对战" />
+<Button android:id="@+id/network_cloud" android:layout_width="match_parent" android:layout_height="56dp" android:text="网络排行榜 / 上传本地成绩" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="双方都结束后结算。对战中返回或切到后台会取消连接，需要重新匹配。" />
+<Button android:id="@+id/network_back" android:layout_width="match_parent" android:layout_height="56dp" android:text="返回首页" />
+</LinearLayout></ScrollView>
