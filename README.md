@@ -32,7 +32,15 @@
 
 ## 构建和运行
 
-工程没有 Gradle Wrapper，保留现有 SDK 手工构建路线。默认使用本机 Android SDK、Android Studio 自带 JDK，以 Java 17 为编译目标：
+工程已包含 Gradle Wrapper，可直接用 Android Studio 打开项目并同步，然后通过工具栏构建或运行 `app`。Gradle 使用 Android Gradle Plugin 9.1.1、Gradle 9.6.0，编译 SDK 为本机已安装的 `platforms/android-37.0`，以 Java 17 为编译目标。2026-12-09 已在 Android Studio 完成同步和 `:app:assembleDebug` 构建，产物为 `app/build/outputs/apk/debug/app-debug.apk`。
+
+命令行使用 Android Studio 自带 JDK 构建：
+
+```sh
+JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" ./gradlew :app:assembleDebug
+```
+
+同时保留现有 SDK 手工构建路线及模型检查：
 
 ```sh
 ./scripts/build-debug.sh
@@ -40,7 +48,7 @@
 ./scripts/test-rank.sh --build-only
 ```
 
-默认 SDK build-tools 36.0.0、platforms/android-37.0，最低 API 30、目标 API 36。可通过 `ANDROID_SDK_ROOT` 和 `AW_JAVA_HOME` 调整路径。调试密钥生成于被忽略的 `build/debug.keystore`，请保留以便后续覆盖安装，不提交密钥。没有声称 Gradle 构建已通过。
+手工构建默认 SDK build-tools 36.0.0、platforms/android-37.0，最低 API 30、目标 API 36。可通过 `ANDROID_SDK_ROOT` 和 `AW_JAVA_HOME` 调整手工构建路径。手工构建的调试密钥生成于被忽略的 `build/debug.keystore`，请保留以便后续覆盖安装，不提交密钥。
 
 历史实验四包为 4.0（code 4）；同路径 [`apk/AircraftWar2026-debug.apk`](apk/AircraftWar2026-debug.apk) 现在已更新为实验五 **5.0（code 5）**。首页“困难”下面、“音乐”上面是“排行榜”；游戏结束后显示“保存成绩 / 排行榜”。只有确认保存才产生记录。菜单选择难度后拖动飞机，自动射击；系统返回键或“返回菜单”结束当前局。HOME 暂停，切回原任务继续。
 
