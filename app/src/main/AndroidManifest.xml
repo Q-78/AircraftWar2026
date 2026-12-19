@@ -1,9 +1,13 @@
 <manifest package="edu.hitsz.aircraftwar" xmlns:android="http://schemas.android.com/apk/res/android"
     android:versionCode="5" android:versionName="5.0">
+    <!-- 网络排行榜需要此权限才能访问 HTTP 服务；这是清单权限，不需运行时弹窗申请。 -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 本实验的局域网排行榜使用 http://，usesCleartextTraffic=true 允许明文 HTTP。
+         此属性属于 application，和上面的网络访问权限分别承担不同作用。 -->
     <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="AircraftWar2026"
         android:usesCleartextTraffic="true" android:debuggable="true">
         <activity android:name=".NetworkActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- 注册排行榜页面；exported=false 供本应用内部启动，portrait 固定为竖屏。 -->
         <activity android:name=".CloudActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".RankActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".GameActivity" android:exported="false" android:screenOrientation="portrait" />

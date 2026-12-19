@@ -12,7 +12,7 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 
 public final class BaseGame extends SurfaceView implements SurfaceHolder.Callback, Runnable {
-    public interface SnapshotListener { void update(int score, boolean over); }
+    public interface SnapshotListener { void update(int score, boolean over, float x, float y, int hp); }
     public volatile SnapshotListener snapshotListener;
     private final SurfaceHolder holder;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -22,6 +22,18 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
     private volatile boolean surfaceReady, activityReady = false, running;
     private volatile float[] desiredPosition;
     private volatile Thread thread;
+    private volatile boolean simulationEnabled = true, multiplayer;
+    private volatile int player;
+    private volatile float[] opponent;
+
+    public void waitForOpponent() { multiplayer = true; simulationEnabled = false; }
+    public void startBattle(int index) {
+        player = index;
+        desiredPosition = new float[]{index == 0 ? 156 : 356, GameWorld.HEIGHT - 110};
+        opponent = new float[]{index == 0 ? 356 : 156, GameWorld.HEIGHT - 110, 100};
+        simulationEnabled = true;
+    }
+    public void updateOpponent(float x, float y, int hp) { opponent = new float[]{x, y, hp}; }
 
     public BaseGame(Context context, Difficulty difficulty, GameWorld.Events events) {
         super(context);
@@ -43,7 +55,12 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
         setFocusable(true);
     }
 
-    @Override public void surfaceCreated(SurfaceHolder h) { surfaceReady = true; start(); }
+    @Override public void surfaceCreated(SurfaceHolder h) {
+        surfaceReady = true;
+        // A connection can fail before onResume; a paused surface still needs its first picture.
+        if (!activityReady) renderFrame();
+        start();
+    }
     @Override public void surfaceChanged(SurfaceHolder h, int format, int width, int height) { }
     @Override public void surfaceDestroyed(SurfaceHolder h) { surfaceReady = false; stop(); }
     public void pause() { activityReady = false; stop(); }
@@ -67,17 +84,25 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
             long now = System.nanoTime();
             float dt = (now - previous) / 1_000_000_000f; previous = now;
             float[] desired = desiredPosition;
-            if (desired != null) world.moveHero(desired[0], desired[1]);
-            world.update(dt);
+            if (simulationEnabled && desired != null && !world.over) world.moveHero(desired[0], desired[1]);
+            if (simulationEnabled) world.update(dt);
             SnapshotListener listener = snapshotListener;
-            if(listener != null) listener.update(world.score, world.over);
-            Canvas canvas = null;
-            try { canvas = holder.lockCanvas(); if (canvas != null) drawWorld(canvas); }
-            catch (IllegalArgumentException ignored) { }
-            finally { if (canvas != null) holder.unlockCanvasAndPost(canvas); }
-            long sleep = (16_666_667 - (System.nanoTime() - now)) / 1_000_000;
+            if(simulationEnabled && listener != null) listener.update(world.score, world.over,
+                    world.hero.x, world.hero.y, Math.max(0, world.hero.hp));
+            renderFrame();
+            // Two software-rendered emulators share the host CPU. Keep model ticks unchanged,
+            // but avoid drawing the static lobby at 60 FPS or both online canvases unnecessarily.
+            long frameNanos = !simulationEnabled ? 66_666_667 : multiplayer ? 33_333_333 : 16_666_667;
+            long sleep = (frameNanos - (System.nanoTime() - now)) / 1_000_000;
             if (sleep > 0) try { Thread.sleep(sleep); } catch (InterruptedException e) { break; }
         }
+    }
+
+    private void renderFrame() {
+        Canvas canvas = null;
+        try { canvas = holder.lockCanvas(); if (canvas != null) drawWorld(canvas); }
+        catch (IllegalArgumentException ignored) { }
+        finally { if (canvas != null) holder.unlockCanvasAndPost(canvas); }
     }
 
     private void drawWorld(Canvas c) {
@@ -96,6 +121,20 @@ public final class BaseGame extends SurfaceView implements SurfaceHolder.Callbac
         for (GameWorld.Object b : world.heroBullets) drawBitmap(c, heroBullet, b);
         for (GameWorld.Object b : world.enemyBullets) drawBitmap(c, enemyBullet, b);
         drawBitmap(c, hero, world.hero);
+        if (multiplayer) {
+            float[] remote = opponent;
+            if (remote != null) {
+                paint.setAlpha(remote[2] > 0 ? 190 : 65);
+                c.drawBitmap(hero, null, new RectF(remote[0] - 50, remote[1] - 41.5f,
+                        remote[0] + 50, remote[1] + 41.5f), paint);
+                paint.setAlpha(255); paint.setColor(Color.CYAN); paint.setTextSize(18);
+                c.drawText("P" + (2 - player) + " 对方 HP " + (int)remote[2],
+                        Math.max(4, Math.min(330, remote[0] - 50)), remote[1] - 48, paint);
+            }
+            paint.setColor(Color.YELLOW); paint.setTextSize(18);
+            c.drawText("P" + (player + 1) + " 我", world.hero.x - 36, world.hero.y + 55, paint);
+            paint.setColor(Color.WHITE);
+        }
         paint.setTextSize(24); c.drawText("SCORE " + world.score, 12, 32, paint);
         c.drawText("HP " + world.hero.hp, 385, 32, paint);
         paint.setTextSize(18); c.drawText(world.difficulty.label + "  Lv." + world.level, 12, 58, paint);

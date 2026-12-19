@@ -1,8 +1,16 @@
+<!-- 实验五网络排行榜页面：纵向排列标题、状态、列表和三个操作按钮。
+     match_parent 填满可用空间；padding 设置内边距；fitsSystemWindows 适配系统栏。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:fitsSystemWindows="true">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="网络排行榜" android:textSize="28sp" />
-<TextView android:id="@+id/cloud_status" android:layout_width="match_parent" android:layout_height="wrap_content" />
-<ListView android:id="@+id/cloud_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
-<Button android:id="@+id/cloud_upload" android:layout_width="match_parent" android:layout_height="56dp" android:text="选择本地成绩上传" />
-<Button android:id="@+id/cloud_refresh" android:layout_width="match_parent" android:layout_height="56dp" android:text="刷新网络榜单" />
-<Button android:id="@+id/cloud_back" android:layout_width="match_parent" android:layout_height="56dp" android:text="返回大厅" />
+    <!-- 静态标题不需要 id；文字大小使用 sp，跟随系统字体缩放。 -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="网络排行榜" android:textSize="28sp" />
+    <!-- CloudActivity.status 指向此控件，显示正在读取、失败原因和榜单条数。 -->
+    <TextView android:id="@+id/cloud_status" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <!-- 高度 0dp 配合 weight=1，占满按钮以外的剩余高度；数据由 ArrayAdapter 提供。 -->
+    <ListView android:id="@+id/cloud_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <!-- 点击后调用 choose() 先选择记录，确认选中某条后才调用 upload() 发 POST。 -->
+    <Button android:id="@+id/cloud_upload" android:layout_width="match_parent" android:layout_height="56dp" android:text="选择本地成绩上传" />
+    <!-- 点击后调用 refresh()，发送 GET 查询所选难度；不会重新上传记录。 -->
+    <Button android:id="@+id/cloud_refresh" android:layout_width="match_parent" android:layout_height="56dp" android:text="刷新网络榜单" />
+    <!-- 点击后 finish() 关闭页面，onDestroy() 清理弹窗、HTTP 连接和后台执行器。 -->
+    <Button android:id="@+id/cloud_back" android:layout_width="match_parent" android:layout_height="56dp" android:text="返回大厅" />
 </LinearLayout>
